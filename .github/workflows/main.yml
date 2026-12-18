@@ -1,0 +1,33 @@
+
+name: Build MonsterX3D Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Android APK with Godot
+        uses: firebelley/godot-export@v6
+        with:
+          godot-version: 4.4.1
+          export-templates: true
+          presets: Android
+          project-path: .
+          export-path: build
+          relative-export-path: MonsterX3D.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonsterX3D-Android-APK
+          path: build/MonsterX3D.apk
+          
